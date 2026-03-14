@@ -1,0 +1,9 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Tambahan: Pastikan background default body tidak putih jika tema gelap */
+body {
+    background-color: #09090b; /* zinc-950 */
+    color: #ffffff;
+}
