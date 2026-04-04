@@ -1,9 +1,176 @@
+/* src/styles/global.css — NO @apply with custom utilities (Tailwind v3/v4 safe) */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Mono:wght@400;500&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+@import 'tailwindcss';
 
-/* Tambahan: Pastikan background default body tidak putih jika tema gelap */
-body {
-    background-color: #09090b; /* zinc-950 */
-    color: #ffffff;
+/* ── Base ──────────────────────────────────────── */
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+  body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    background-color: #f0eeeb;
+    color: #2d2d2d;
+    overflow-x: hidden;
+  }
+  ::selection { background-color: #e4a530; color: white; }
+  h1,h2,h3,h4,h5 { font-family: 'Cormorant Garamond', Georgia, serif; }
+  img { display: block; max-width: 100%; }
+  a { transition: color 0.2s; }
 }
+
+/* ── Reveal animations ─────────────────────────── */
+.reveal {
+  opacity: 0; transform: translateY(32px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+.reveal-left {
+  opacity: 0; transform: translateX(-32px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal-left.visible { opacity: 1; transform: translateX(0); }
+
+.reveal-right {
+  opacity: 0; transform: translateX(32px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+.delay-100 { transition-delay: 0.1s; }
+.delay-200 { transition-delay: 0.2s; }
+.delay-300 { transition-delay: 0.3s; }
+.delay-400 { transition-delay: 0.4s; }
+.delay-500 { transition-delay: 0.5s; }
+.delay-600 { transition-delay: 0.6s; }
+
+/* ── Keyframes ─────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.animate-fade-up  { opacity: 0; animation: fadeUp 0.8s ease forwards; }
+.animate-fade-in  { opacity: 0; animation: fadeIn 1s ease forwards; }
+.animate-marquee  { animation: marquee 30s linear infinite; }
+
+/* ── Components (plain CSS — no @apply) ────────── */
+
+.accent-line {
+  display: block; width: 3rem; height: 1px; background-color: #c8881a;
+}
+
+.section-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem; letter-spacing: 0.3em;
+  color: #c8881a; text-transform: uppercase;
+}
+
+.section-wrap {
+  max-width: 80rem; margin: 0 auto;
+  padding-left: 1.5rem; padding-right: 1.5rem;
+}
+@media (min-width: 1024px) {
+  .section-wrap { padding-left: 3rem; padding-right: 3rem; }
+}
+
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background-color: #2d2d2d; color: white;
+  padding: 1rem 2rem; font-size: 0.75rem;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  font-family: 'DM Sans', sans-serif; font-weight: 500;
+  transition: background-color 0.3s; text-decoration: none;
+  cursor: pointer; border: none;
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+}
+.btn-primary:hover { background-color: #a56c13; }
+
+.btn-outline {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  border: 1px solid rgba(255,255,255,0.4); color: white;
+  padding: 1rem 2rem; font-size: 0.75rem;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  font-family: 'DM Sans', sans-serif; font-weight: 500;
+  transition: all 0.3s; text-decoration: none;
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+}
+.btn-outline:hover { background-color: #2d2d2d; border-color: #2d2d2d; }
+
+.feature-card {
+  background: #1c1917; padding: 2rem;
+  border: 1px solid #44403c;
+  transition: border-color 0.5s, box-shadow 0.5s;
+}
+.feature-card:hover {
+  border-color: #e4a530;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.12);
+}
+
+.gallery-thumb { position: relative; overflow: hidden; cursor: pointer; }
+.gallery-thumb::after {
+  content: ''; position: absolute; inset: 0;
+  background: rgba(45,45,45,0); transition: background 0.5s;
+}
+.gallery-thumb:hover::after { background: rgba(45,45,45,0.3); }
+
+.form-input {
+  width: 100%; background: transparent;
+  border: none; border-bottom: 1px solid #d6d3d1;
+  padding: 0.75rem 0; font-size: 0.875rem;
+  font-family: 'DM Sans', sans-serif; color: #2d2d2d;
+  outline: none; transition: border-color 0.3s;
+}
+.form-input::placeholder { color: #a8a29e; }
+.form-input:focus { border-bottom-color: #c8881a; }
+
+.nav-link {
+  font-size: 0.75rem; letter-spacing: 0.3em; text-transform: uppercase;
+  font-family: 'DM Sans', sans-serif; font-weight: 500;
+  color: rgba(255,255,255,0.8); text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-link:hover { color: white; }
+.nav-link.active { color: #e4a530; }
+
+/* ── Navbar scrolled ───────────────────────────── */
+#navbar.scrolled {
+  background: rgba(28,25,23,0.95) !important;
+  backdrop-filter: blur(12px);
+  padding-top: 1rem !important;
+  padding-bottom: 1rem !important;
+  border-bottom: 1px solid rgba(200,136,26,0.15);
+}
+
+/* ── Mobile menu ───────────────────────────────── */
+#mobile-menu { display: none; }
+#mobile-menu.open { display: flex !important; }
+
+/* ── Gallery modal ─────────────────────────────── */
+#gallery-modal { display: none; }
+#gallery-modal.open { display: flex; }
+
+/* ── Noise overlay ─────────────────────────────── */
+.noise { position: relative; }
+.noise::after {
+  content: ''; position: absolute; inset: 0;
+  pointer-events: none; z-index: 1;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+}
+
+/* ── Scrollbar ─────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #f0eeeb; }
+::-webkit-scrollbar-thumb { background: #c8881a; border-radius: 2px; }

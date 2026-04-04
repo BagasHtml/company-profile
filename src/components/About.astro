@@ -1,0 +1,108 @@
+---
+// src/components/About.astro
+const specs = [
+  { label: 'Luas Tanah',      value: '100 m²' },
+  { label: 'Luas Bangunan',   value: '200+ m²' },
+  { label: 'Jumlah Lantai',   value: '3 Lantai' },
+  { label: 'Kamar Tidur',     value: '4 Kamar' },
+  { label: 'Kamar Mandi',     value: '4 + 1' },
+  { label: 'Garasi',          value: '2 Mobil' },
+  { label: 'Lokasi',          value: 'Jakarta Timur' },
+  { label: 'Arsitek',         value: 'Studio Arteri Jakarta' },
+];
+---
+
+<section id="about" class="py-28 md:py-36 bg-fog overflow-hidden">
+  <div class="section-wrap">
+
+    <!-- Section label -->
+    <div class="flex items-center gap-3 mb-16 reveal">
+      <span class="accent-line"></span>
+      <span class="section-label">Tentang Proyek</span>
+    </div>
+
+    <!-- Two-col layout -->
+    <div class="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+
+      <!-- Left: Image stack -->
+      <div class="relative reveal-left">
+        <!-- Main image -->
+        <div class="relative overflow-hidden shadow-luxury aspect-[4/5]">
+          <img
+            src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=900&q=80&auto=format&fit=crop"
+            alt="Interior Watermill Residence — ruang tamu dengan pencahayaan natural"
+            class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+            loading="lazy"
+          />
+          <!-- Accent corner -->
+          <div class="absolute top-0 right-0 w-16 h-16 bg-warm-500"></div>
+          <div class="absolute bottom-0 left-0 w-16 h-16 bg-charcoal"></div>
+        </div>
+
+        <!-- Floating accent image -->
+        <div
+          class="absolute -bottom-8 -right-8 w-48 md:w-64 aspect-square overflow-hidden border-4 border-fog shadow-luxury hidden sm:block"
+        >
+          <img
+            src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=400&q=80&auto=format&fit=crop"
+            alt="Detail fasad Watermill Residence"
+            class="w-full h-full object-cover hover:scale-110 transition-transform duration-700"
+            loading="lazy"
+          />
+        </div>
+
+        <!-- Year badge -->
+        <div class="absolute top-8 left-8 bg-warm-600 text-white p-4 hidden sm:block">
+          <div class="font-display text-3xl font-light">2024</div>
+          <div class="font-mono text-[9px] tracking-widest uppercase text-warm-100 mt-0.5">Est.</div>
+        </div>
+      </div>
+
+      <!-- Right: Content -->
+      <div class="reveal-right">
+        <!-- UBAH: Ditambahkan style="font-weight: 900" agar benar-benar tebal maksimal, dan warna dibuat hitam pekat -->
+        <h2 class="font-display text-4xl md:text-5xl lg:text-6xl font-light leading-tight mb-6" style="font-weight: 900; color: #1a1a1a;">
+          Arsitektur yang
+          <span class="italic text-warm-600"> Bercerita</span>
+        </h2>
+
+        <!-- UBAH: Tag <b> dihapus, diganti class font-semibold & text-lg agar lebih besar dan rapi -->
+        <p class="font-body text-stone-600 leading-relaxed mb-6 text-base md:text-lg font-semibold">
+          Watermill Residence adalah wujud nyata dari filosofi "less is more" — sebuah
+          hunian 3 lantai yang menggabungkan estetika modern minimalis dengan kehangatan
+          material natural. Setiap detail dirancang untuk menciptakan harmoni antara
+          ruang dalam dan luar.
+        </p>
+
+        <p class="font-body text-stone-600 leading-relaxed mb-10 text-base md:text-lg font-semibold">
+          Berlokasi strategis di Jakarta Timur dengan akses mudah ke pusat kota,
+          hunian ini menawarkan ketenangan suburban sekaligus konektivitas urban —
+          ideal untuk keluarga muda yang dinamis.
+        </p>
+
+        <!-- Spec grid -->
+        <div class="grid grid-cols-2 gap-px bg-stone-200 border border-stone-200 mb-10">
+          {specs.map((s) => (
+            <div class="bg-fog px-4 py-4">
+              <!-- UBAH: text-[10px] dinaikkan menjadi text-[11px] agar label sedikit lebih besar -->
+              <div class="font-mono text-[11px] text-stone-400 tracking-widest uppercase mb-1">
+                {s.label}
+              </div>
+              <div class="font-body text-sm font-medium text-charcoal">
+                {s.value}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <!-- CTA -->
+        <a href="#contact" class="btn-primary">
+          Jadwalkan Kunjungan
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

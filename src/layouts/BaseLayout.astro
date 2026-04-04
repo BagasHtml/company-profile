@@ -1,0 +1,97 @@
+---
+// src/layouts/BaseLayout.astro
+export interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+}
+
+const {
+  title = 'Watermill Residence — Modern Minimalis di Jakarta',
+  description = 'Hunian premium 3 lantai dengan desain geometris modern dan elemen natural. Lokasi strategis di Jakarta Timur.',
+  image = '/og-image.jpg',
+} = Astro.props;
+
+// Safe canonical URL — fallback to pathname only if site not configured
+const siteBase = Astro.site?.toString().replace(/\/$/, '') ?? '';
+const canonicalURL = siteBase
+  ? new URL(Astro.url.pathname, Astro.site)
+  : Astro.url.pathname;
+
+// Safe absolute image URL — only resolve if siteBase exists
+const ogImage = siteBase ? `${siteBase}${image}` : image;
+---
+
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="generator" content={Astro.generator} />
+
+  <!-- Primary Meta -->
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonicalURL} />
+
+  <!-- OpenGraph -->
+  <meta property="og:type"        content="website" />
+  <meta property="og:url"         content={canonicalURL} />
+  <meta property="og:title"       content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image"       content={ogImage} />
+  <meta property="og:locale"      content="id_ID" />
+  <meta property="og:site_name"   content="Watermill Residence" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card"        content="summary_large_image" />
+  <meta name="twitter:title"       content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image"       content={ogImage} />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+</head>
+<body>
+  <slot />
+
+  <!-- Scroll reveal -->
+  <script>
+    const observer = new IntersectionObserver(
+      (entries) => entries.forEach((e) => {
+        if (e.isIntersecting) e.target.classList.add('visible');
+      }),
+      { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
+    );
+    document.querySelectorAll('.reveal, .reveal-left, .reveal-right')
+      .forEach((el) => observer.observe(el));
+
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    if (navbar) {
+      window.addEventListener('scroll', () => {
+        navbar.classList.toggle('scrolled', window.scrollY > 80);
+      });
+    }
+
+    // Active nav highlight
+    const sections  = document.querySelectorAll('section[id]');
+    const navLinks  = document.querySelectorAll('.nav-link[href^="#"]');
+    const secObs = new IntersectionObserver(
+      (entries) => entries.forEach((e) => {
+        if (e.isIntersecting) {
+          navLinks.forEach((l) => {
+            l.classList.toggle('active', l.getAttribute('href') === `#${e.target.id}`);
+          });
+        }
+      }),
+      { threshold: 0.4 }
+    );
+    sections.forEach((s) => secObs.observe(s));
+  </script>
+</body>
+</html>
